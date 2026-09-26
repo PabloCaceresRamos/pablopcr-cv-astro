@@ -1,9 +1,13 @@
+---
+import { technologies, technologyGroups } from "../../data/technologiesData.js";
+---
+
 <section class="site-container mt-14 mx-auto max-w-6xl px-4">
   <div class="site-container mt-14">
     <h2
       class="text-4xl font-bold flex flex-col items-center gap-6 text-center whitespace-nowrap text-white md:flex-row md:items-center md:text-start"
     >
-      <span class="drop-shadow-[2px_2px_0_#7836cf]">Tecnologias</span>
+      <span class="drop-shadow-[2px_2px_0_#7836cf]">Tecnologías</span>
       <span
         class="hidden h-1.5 grow rounded-lg drop-shadow-[2px_2px_0_#0debd8] bg-[#7836cf] md:block"
       ></span>
@@ -11,49 +15,60 @@
   </div>
   <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
     {
-      [
-        { name: "LLMs", icon: "robot.svg" },
-        { name: "Transformers", icon: "huggingface.svg" },
-        { name: "Hugging Face", icon: "huggingface.svg" },
-        { name: "IA Generativa", icon: "sparkles.svg" },
-        { name: "GPT", icon: "openai-icon.svg" },
-        { name: "RAG", icon: "file-document-multiple-outline.svg" },
-        { name: "OpenAI API", icon: "openai-icon.svg" },
-        { name: "LangChain", icon: "langchain.svg" },
-        { name: "LangGraph", icon: "langgraph.svg" },
-        { name: "N8N", icon: "n8n.svg" },
-        { name: "Python", icon: "python.svg" },
-        { name: "Matplotlib", icon: "matplotlib.svg" },
-        { name: "Plotly", icon: "plotly.svg" },
-        { name: "Pandas", icon: "pandas.svg" },
-        { name: "NumPy", icon: "numpy.svg" },
-        { name: "Scikit-learn", icon: "scikitlearn.svg" },
-        { name: "Pyomo", icon: "math.svg" },
-        { name: "Keras", icon: "keras.svg" },
-        { name: "XGBoost", icon: "tree-outline.svg" },
-        { name: "FastAPI", icon: "fastapi.svg" },
-        { name: "PostgreSQL", icon: "postgresql.svg" },
-        { name: "MongoDB", icon: "mongodb-icon.svg" },
-        { name: "BD Vectorial", icon: "database-search-outline.svg" },
-        { name: "Azure AI Search", icon: "cloud-search-outline.svg" },
-        { name: "Power BI", icon: "powerbi.svg" },
-        { name: "Git", icon: "git.svg" },
-        { name: "Docker", icon: "docker.svg" },
-        { name: "Azure", icon: "microsoftazure.svg" },
-      ].map((skill) => (
-        <div class="relative group">
+      technologies.map((skill) => (
+        <div class="relative group min-w-0">
           <div class="absolute inset-0 -z-10 rounded-lg  blur-3xl opacity-0 transition-opacity group-hover:opacity-100" />
 
-          <div class="flex flex-col items-center bg-gray-900 p-4 drop-shadow-[4px_4px_0_#7836cf] rounded-lg shadow-md transition-transform hover:scale-105">
-            <img
-              src={`/icons/${skill.icon}`}
-              alt={skill.name}
-              class="w-12 h-12 object-contain"
-            />
-            <p class="mt-2 text-white text-lg font-semibold drop-shadow-[1px_1px_0_#7836cf]">{skill.name}</p>
+          <div class="flex h-full flex-col items-center bg-gray-900 p-4 drop-shadow-[4px_4px_0_#7836cf] rounded-lg shadow-md transition-transform hover:scale-105">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-2">
+              <img
+                src={`/icons/${skill.icon}`}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="w-12 h-12 object-contain"
+              />
+            </div>
+            <p class="mt-3 text-center text-white text-base sm:text-lg font-semibold drop-shadow-[1px_1px_0_#7836cf]">{skill.name}</p>
           </div>
         </div>
       ))
     }
   </div>
+
+  <details class="technology-catalog mt-8 rounded-2xl border border-[#7836cf]/40 bg-gray-900 shadow-lg">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold text-[#69c7c7] hover:bg-[#7836cf]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#69c7c7] sm:p-6">
+      <span>Todas las tecnologías y herramientas</span>
+      <svg class="catalog-chevron h-5 w-5 shrink-0 transition-transform motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </summary>
+
+    <div class="grid gap-8 border-t border-[#7836cf]/30 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+      {technologyGroups.map((group) => (
+        <div class="min-w-0">
+          <h3 class="mb-4 text-lg font-bold text-[#69c7c7]">{group.title}</h3>
+          <ul role="list" class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="max-w-full rounded-lg border border-[#7836cf]/30 bg-[#7836cf]/10 px-3 py-1.5 text-sm text-gray-200">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </details>
 </section>
+
+<style>
+  .technology-catalog > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .technology-catalog[open] .catalog-chevron {
+    transform: rotate(180deg);
+  }
+</style>

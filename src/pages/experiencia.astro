@@ -5,39 +5,8 @@ import Hero from "../components/commons/hero/hero.astro";
 import Banner from "../components/commons/banners/banner.astro";
 import { jobs } from "../data/jobsData.js";
 
-// Cálculo de experiencia total
-let totalMonths = 0;
-jobs.forEach(job => {
-  const timeStr = job.time[0];
-  const [startStr, endStr] = timeStr.split(" - ");
+import ExperienceTotal from "../components/about/ExperienceTotal.astro";
 
-  const parseDate = (str) => {
-    if (str.toLowerCase() === "actualidad") return new Date();
-    const [month, year] = str.split("/");
-    return new Date(parseInt(year), parseInt(month) - 1);
-  };
-
-  const startDate = parseDate(startStr);
-  const endDate = parseDate(endStr);
-
-  let months = (endDate.getFullYear() - startDate.getFullYear()) * 12;
-  months -= startDate.getMonth();
-  months += endDate.getMonth();
-  
-  totalMonths += (months + 1);
-});
-
-const years = Math.floor(totalMonths / 12);
-const remainingMonths = totalMonths % 12;
-
-let experienceString = "";
-if (years > 0) {
-  experienceString += `${years} ${years === 1 ? "año" : "años"}`;
-}
-if (remainingMonths > 0) {
-  if (years > 0) experienceString += " y ";
-  experienceString += `${remainingMonths} ${remainingMonths === 1 ? "mes" : "meses"}`;
-}
 ---
 
 <Layout title="Experiencia" description="Mi experiencia laboral">
@@ -45,9 +14,7 @@ if (remainingMonths > 0) {
 
   <!-- Contador de Experiencia -->
   <div class="text-center mt-8 mb-4">
-    <p class="text-xl text-gray-300 font-medium">
-      Experiencia Total: <span class="text-[#69c7c7] font-bold text-2xl">{experienceString}</span>
-    </p>
+    <ExperienceTotal />
   </div>
 
   <!-- Botones -->
@@ -82,11 +49,17 @@ if (remainingMonths > 0) {
         >
           <!-- Imagen a la izquierda -->
           <div class="w-32 h-32 flex-shrink-0 bg-white rounded-xl p-4 flex items-center justify-center">
-            <img
-              src={job.imagen}
-              alt={`Logo de ${company}`}
-              class="max-h-full max-w-full object-contain"
-            />
+            {job.imagen ? (
+              <img
+                src={job.imagen}
+                alt={`Logo de ${company}`}
+                class="max-h-full max-w-full object-contain"
+              />
+            ) : (
+              <span class="text-4xl font-bold text-[#7836cf]" aria-hidden="true">
+                {company?.charAt(0)}
+              </span>
+            )}
           </div>
 
           <!-- Contenido a la derecha -->
@@ -98,6 +71,12 @@ if (remainingMonths > 0) {
               </div>
               <span class="text-gray-400 font-semibold mt-2 md:mt-0 text-right min-w-fit">{job.time.join(" - ")}</span>
             </div>
+
+            {(job.jornada || job.modalidad) && (
+              <p class="text-sm text-gray-400 mb-4">
+                {[job.jornada, job.modalidad].filter(Boolean).join(" · ")}
+              </p>
+            )}
 
             <div class="flex flex-wrap gap-2 mb-4">
               {job.tecnologias.map((tech) => (

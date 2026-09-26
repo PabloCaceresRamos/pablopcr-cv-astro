@@ -1,7 +1,24 @@
 export const jobs = [
   {
+    title: "AI Engineer | Agentic AI & MLOps - Verisure",
+    time: ["04/2026 - Actualidad"],
+    jornada: "Jornada completa",
+    modalidad: "En remoto",
+    description:
+      "Desarrollo y despliegue en producción de sistemas de IA generativa, agentes de IA e infraestructura cloud.",
+    list: [
+      "Diseño, despliegue y operación de agentes con Amazon Bedrock AgentCore y LangGraph.",
+      "Aprovisionamiento de infraestructura como código con AWS CDK y Terraform.",
+      "Observabilidad y monitorización de agentes y LLMs mediante Langfuse y Amazon CloudWatch.",
+      "Trabajo con Amazon Bedrock, Azure AI Foundry y modelos de IA generativa en AWS y Azure.",
+    ],
+    imagen: "/companies/verisure.jpeg",
+    tecnologias: ["AWS", "Azure", "Terraform", "AWS CDK", "AWS Lambda", "VPC", "Amazon Bedrock AgentCore", "LangGraph", "LLMs", "Azure AI Foundry", "Amazon Bedrock", "Agentic AI", "Langfuse", "Amazon CloudWatch"],
+    categoria: "ia",
+  },
+  {
     title: "AI Engineer - Telefónica",
-    time: ["08/2024 - Actualidad"],
+    time: ["08/2024 - 04/2026"],
     description:
       "Diseño y despliegue de Agentes IA, arquitecturas RAG y soluciones de automatización en entornos productivos.",
     list: [

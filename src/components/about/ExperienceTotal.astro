@@ -1,0 +1,33 @@
+---
+import { jobs } from "../../data/jobsData.js";
+import { calculateExperienceMonths, formatExperienceMonths } from "../../utils/experience.js";
+
+const periods = jobs.flatMap((job) => job.time);
+const experience = formatExperienceMonths(calculateExperienceMonths(periods));
+---
+
+<p class="text-xl text-gray-300 font-medium">
+  Experiencia Total: <span
+    class="text-[#69c7c7] font-bold text-2xl"
+    data-experience-periods={JSON.stringify(periods)}
+  >{experience}</span>
+</p>
+
+<script>
+  import { calculateExperienceMonths, formatExperienceMonths } from "../../utils/experience.js";
+
+  function updateExperienceTotals() {
+    const now = new Date();
+    document.querySelectorAll<HTMLElement>("[data-experience-periods]").forEach((counter) => {
+      const periods = JSON.parse(counter.dataset.experiencePeriods ?? "[]");
+      counter.textContent = formatExperienceMonths(calculateExperienceMonths(periods, now));
+    });
+  }
+
+  updateExperienceTotals();
+  document.addEventListener("astro:page-load", updateExperienceTotals);
+  window.addEventListener("pageshow", updateExperienceTotals);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateExperienceTotals();
+  });
+</script>
